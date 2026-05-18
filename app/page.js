@@ -1,65 +1,95 @@
-import Image from "next/image";
+"use client";
+import { useState } from "react";
+import { videos } from "./videos";
+
+function getRandom(arr, current) {
+  const others = arr.filter((v) => v !== current);
+  return others[Math.floor(Math.random() * others.length)] || arr[0];
+}
 
 export default function Home() {
+  const [videoId, setVideoId] = useState(
+    videos.greeting[Math.floor(Math.random() * videos.greeting.length)]
+  );
+  const [active, setActive] = useState("greeting");
+
+  function handleMood(mood) {
+    setActive(mood);
+    setVideoId(getRandom(videos[mood], videoId));
+  }
+
+  const src = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=0&controls=0&rel=0&modestbranding=1`;
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <main className="min-h-screen bg-black flex flex-col items-center justify-center px-4 py-10 gap-8">
+      <div className="w-full max-w-sm aspect-[9/16] rounded-2xl overflow-hidden shadow-2xl">
+        <iframe
+          key={videoId}
+          src={src}
+          className="w-full h-full"
+          allow="autoplay; fullscreen"
+          allowFullScreen
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </div>
+
+      <div className="flex flex-col gap-3 w-full max-w-sm">
+        <p className="text-white/50 text-sm text-center">Өнөөдөр чи ямар mood-тэй байна?</p>
+
+        <button
+          onClick={() => handleMood("greeting")}
+          className={`w-full py-3 rounded-full text-white text-sm transition-all border ${
+            active === "greeting"
+              ? "bg-purple-600/50 border-purple-400"
+              : "bg-white/5 border-white/15 hover:bg-white/10"
+          }`}
+        >
+          🎂 Төрсөн өдөр!
+        </button>
+
+        <button
+          onClick={() => handleMood("missingMe")}
+          className={`w-full py-3 rounded-full text-white text-sm transition-all border ${
+            active === "missingMe"
+              ? "bg-purple-600/50 border-purple-400"
+              : "bg-white/5 border-white/15 hover:bg-white/10"
+          }`}
+        >
+          🥺 чамайг санаадээн
+        </button>
+
+        <button
+          onClick={() => handleMood("sad")}
+          className={`w-full py-3 rounded-full text-white text-sm transition-all border ${
+            active === "sad"
+              ? "bg-purple-600/50 border-purple-400"
+              : "bg-white/5 border-white/15 hover:bg-white/10"
+          }`}
+        >
+          😢 гунигтай байна
+        </button>
+
+        <button
+          onClick={() => handleMood("bored")}
+          className={`w-full py-3 rounded-full text-white text-sm transition-all border ${
+            active === "bored"
+              ? "bg-purple-600/50 border-purple-400"
+              : "bg-white/5 border-white/15 hover:bg-white/10"
+          }`}
+        >
+          😴 уйдаад байна
+        </button>
+
+        <button
+          onClick={() => handleMood("aboutMe")}
+          className={`w-full py-3 rounded-full text-white text-sm transition-all border ${
+            active === "aboutMe"
+              ? "bg-purple-600/50 border-purple-400"
+              : "bg-white/5 border-white/15 hover:bg-white/10"
+          }`}
+        >
+          👀 чиний талаар мэдмээр бна
+        </button>
+      </div>
+    </main>
   );
 }
